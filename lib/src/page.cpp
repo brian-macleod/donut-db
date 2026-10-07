@@ -21,6 +21,14 @@ PageHeader* Page::GetHeader() {
     return reinterpret_cast<PageHeader*>(data_);
 }
 
+uint8_t* Page::GetRawData() {
+    return data_;
+}
+
+const uint8_t* Page::GetRawData() const {
+    return data_;
+}
+
 PageSlot* Page::GetSlots() {
     return reinterpret_cast<PageSlot*>(data_ + sizeof(PageHeader));
 }
