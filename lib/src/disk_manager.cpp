@@ -1,4 +1,4 @@
-#include "disk_manager.h"
+                       #include "disk_manager.h"
 
 #include <iostream>
 #include <string>
@@ -8,7 +8,7 @@
 namespace storage {
 
 DiskManager::DiskManager(const std::string& filename)
-    : filename_(filename), num_pages_(0) {
+        : filename_(filename), num_pages_(0) {
     stream_.open(
         filename_, std::ios::binary | std::ios::in | std::ios::out);
 

@@ -33,7 +33,7 @@ PageSlot* Page::GetSlots() {
     return reinterpret_cast<PageSlot*>(data_ + sizeof(PageHeader));
 }
 
-uint8_t* Page::GetTuple(uint32_t slot_id) {
+uint8_t* Page::GetTuple(slot_id_t slot_id) {
     PageHeader* header = GetHeader();
     if (!header || slot_id >= header->num_slots) {
         return nullptr;
@@ -47,9 +47,9 @@ uint8_t* Page::GetTuple(uint32_t slot_id) {
     return data_ + slots[slot_id].offset;
 }
 
-int32_t Page::InsertTuple(const uint8_t* tuple_bytes, uint32_t length) {
+slot_id_t Page::InsertTuple(const uint8_t* tuple_bytes, uint32_t length) {
     if (length == 0) {
-        return -1;
+        return -1; // TODO: Replace with a constant
     }
 
     PageHeader* header = GetHeader();
@@ -71,7 +71,7 @@ int32_t Page::InsertTuple(const uint8_t* tuple_bytes, uint32_t length) {
     std::memcpy(data_ + header->data_start_offset, tuple_bytes, length);
 
     // Add a new entry to the slot directory
-    uint32_t new_slot_id = header->num_slots;
+    slot_id_t new_slot_id = static_cast<slot_id_t>(header->num_slots);
     
     PageSlot* slots = GetSlots();
     slots[new_slot_id].offset = header->data_start_offset;

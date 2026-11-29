@@ -5,8 +5,6 @@
 
 #include "page.h"
 
-namespace {
-
 std::vector<uint8_t> MakeBytes(std::initializer_list<uint8_t> values) {
     return std::vector<uint8_t>(values.begin(), values.end());
 }
@@ -19,24 +17,20 @@ void CompareBytes(
     }
 }
 
-} // namespace
-
-namespace storage {
-
 TEST(PageTest, InsertThenRetrieveReturnsSameBytes) {
     const std::vector<uint8_t> tuple = MakeBytes({ 1, 2, 3, 4, 5 });
 
-    Page page;
-    int32_t slot_id = page.InsertTuple(tuple.data(), tuple.size());
+    storage::Page page;
+    storage::slot_id_t slot_id = page.InsertTuple(tuple.data(), tuple.size());
     uint8_t* result = page.GetTuple(slot_id);
 
     CompareBytes(tuple, result);
 }
 
 TEST(PageTest, InsertZeroLengthByteArray) {
-    Page page;
+    storage::Page page;
 
-    int32_t slot_id = page.InsertTuple(nullptr, 0);
+    storage::slot_id_t slot_id = page.InsertTuple(nullptr, 0);
     EXPECT_EQ(slot_id, -1);
 
     uint8_t* result = page.GetTuple(slot_id);
@@ -48,10 +42,10 @@ TEST(PageTest, MultipleInsertsReturnDistinctIds) {
     const std::vector<uint8_t> tuple2 = MakeBytes({ 4, 5, 6 });
     const std::vector<uint8_t> tuple3 = MakeBytes({ 7, 8, 9 });
 
-    Page page;
-    int32_t slot1_id = page.InsertTuple(tuple1.data(), tuple1.size());
-    int32_t slot2_id = page.InsertTuple(tuple2.data(), tuple2.size());
-    int32_t slot3_id = page.InsertTuple(tuple3.data(), tuple3.size());
+    storage::Page page;
+    storage::slot_id_t slot1_id = page.InsertTuple(tuple1.data(), tuple1.size());
+    storage::slot_id_t slot2_id = page.InsertTuple(tuple2.data(), tuple2.size());
+    storage::slot_id_t slot3_id = page.InsertTuple(tuple3.data(), tuple3.size());
 
     EXPECT_NE(slot1_id, slot2_id);
     EXPECT_NE(slot1_id, slot3_id);
@@ -65,5 +59,3 @@ TEST(PageTest, MultipleInsertsReturnDistinctIds) {
     CompareBytes(tuple2, result2);
     CompareBytes(tuple3, result3);
 }
-
-} // namespace storage

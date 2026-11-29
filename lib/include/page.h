@@ -8,16 +8,14 @@
 
 namespace storage {
 
-constexpr uint32_t PAGE_SIZE = 4096;
-
 class Page {
 public:
     Page();
     size_t GetFreeSpace();
     uint8_t* GetRawData();
     const uint8_t* GetRawData() const;
-    uint8_t* GetTuple(uint32_t slot_id);
-    int32_t InsertTuple(const uint8_t* tuple_bytes, uint32_t length);
+    uint8_t* GetTuple(slot_id_t slot_id);
+    slot_id_t InsertTuple(const uint8_t* tuple_bytes, uint32_t length);
     void Reset();
 
     page_id_t id_;

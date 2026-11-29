@@ -12,8 +12,6 @@
 
 namespace storage {
 
-constexpr page_id_t INVALID_PAGE_ID = -1;
-
 class BufferPoolManager
 {
 public:

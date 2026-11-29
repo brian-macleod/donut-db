@@ -10,6 +10,8 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(unit_tests
+    test_index.cpp
+    test_index_leaf_node.cpp
     test_page.cpp
 )
 
