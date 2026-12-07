@@ -1,4 +1,7 @@
-                       #include "disk_manager.h"
+// SPDX-FileCopyrightText: 2026 Brian MacLeod
+// SPDX-License-Identifier: MIT
+
+#include "disk_manager.h"
 
 #include <iostream>
 #include <string>
